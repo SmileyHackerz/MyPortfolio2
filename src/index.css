@@ -1,0 +1,337 @@
+@import "tailwindcss";
+@import "@fontsource/bricolage-grotesque/500.css";
+@import "@fontsource/bricolage-grotesque/700.css";
+@import "@fontsource/bricolage-grotesque/800.css";
+@import "@fontsource/archivo/400.css";
+@import "@fontsource/archivo/500.css";
+@import "@fontsource/archivo/600.css";
+@import "@fontsource/archivo/700.css";
+@import "@fontsource/bodoni-moda/400.css";
+@import "@fontsource/bodoni-moda/500.css";
+@import "@fontsource/bodoni-moda/400-italic.css";
+@import "@fontsource/bodoni-moda/600.css";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* First rule sets cool slate-obsidian background so there is zero white flash and unified cool neutral hue */
+html,
+body {
+  background-color: #05070b;
+  color: #f2f5fa;
+  margin: 0;
+  padding: 0;
+  min-height: 100svh;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  font-family: "Manrope", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --accent: #1b4dff;
+}
+
+/* Branded browser surfaces */
+::selection {
+  background-color: #1b4dff;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #080a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  border: 2px solid #080a0f;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+:focus-visible {
+  outline: 2px solid #1b4dff;
+  outline-offset: 3px;
+}
+
+.font-bricolage {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+.font-archivo {
+  font-family: "Archivo", system-ui, sans-serif;
+}
+.font-bodoni {
+  font-family: "Bodoni Moda", Georgia, serif;
+}
+.font-manrope {
+  font-family: "Manrope", system-ui, sans-serif;
+}
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "zero" 1;
+}
+.hang-quotes {
+  hanging-punctuation: first last;
+}
+
+/* MotionSites surface #1: Liquid-glass hairline rim (web glassmorphism approximation) */
+.liquid-glass {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.14) 22%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.14) 82%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* MotionSites surface #4: Text-roll button with rotating arrow chip */
+.btn-roll {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 260ms ease, transform 150ms var(--ease-out-strong), box-shadow 260ms ease;
+}
+.btn-roll:active {
+  transform: scale(0.97);
+}
+.btn-roll__label {
+  display: block;
+  height: 20px;
+  overflow: hidden;
+  line-height: 20px;
+}
+.btn-roll__inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 480ms var(--ease-standard);
+}
+.btn-roll__inner > span {
+  display: block;
+  height: 20px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.btn-roll__chip {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.btn-roll__chip svg {
+  transition: transform 480ms var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-roll:hover .btn-roll__inner,
+  .btn-roll:focus-visible .btn-roll__inner {
+    transform: translateY(-50%);
+  }
+  .btn-roll:hover .btn-roll__chip svg,
+  .btn-roll:focus-visible .btn-roll__chip svg {
+    transform: rotate(-45deg);
+  }
+}
+
+/* Tactile press feedback */
+.pressable {
+  transition: transform 150ms var(--ease-out-strong), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* MotionSites surface #8: Subtle film grain killing video banding */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.075'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  pointer-events: none;
+}
+
+/* MotionSites type-and-text-motion #1: Staggered blur-rise load choreography */
+@keyframes blurRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lanyardSway {
+  0%,
+  100% {
+    transform: rotate(-1.1deg);
+  }
+  50% {
+    transform: rotate(1.1deg);
+  }
+}
+@keyframes flapTick {
+  0% {
+    transform: rotateX(-80deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+@keyframes heroDrip {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(250%);
+  }
+}
+
+.in-blur {
+  animation: blurRise 0.95s var(--ease-out-expo) var(--d, 0ms) both;
+}
+.in-fade {
+  animation: fadeRise 0.85s var(--ease-out-expo) var(--d, 0ms) both;
+}
+.lanyard-sway {
+  transform-origin: 50% 0%;
+  animation: lanyardSway 3.6s ease-in-out infinite;
+}
+.flap-animate {
+  animation: flapTick 220ms var(--ease-out-strong) both;
+  transform-origin: center top;
+}
+.hero-drip-bead {
+  animation: heroDrip 1.65s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+/* Runway morphing ring-to-pill cursor (MotionSites vell-lookbook.md) */
+.runway-ring {
+  position: absolute;
+  z-index: 120;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 2px solid #0d111a;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(4px);
+  transition:
+    width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    margin 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+}
+.runway-ring.show {
+  opacity: 1;
+}
+.runway-ring.drag {
+  width: 88px;
+  height: 34px;
+  margin: -17px 0 0 -44px;
+  background: rgba(13, 17, 26, 0.9);
+  border-color: #0d111a;
+  color: #ffffff;
+}
+
+/* Cursor image trail tiles (MotionSites depth-and-interaction #5) */
+.trail-img {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(7, 14, 30, 0.36);
+  object-fit: cover;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .in-blur,
+  .in-fade,
+  .lanyard-sway,
+  .flap-animate,
+  .hero-drip-bead {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .btn-roll__inner,
+  .btn-roll__chip svg {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    background: rgba(14, 18, 28, 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
